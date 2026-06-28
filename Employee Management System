@@ -1,0 +1,47 @@
+import java.util.Scanner;
+public class Employee {
+	int employeeid;
+	String name;
+	float salary;
+	static int employeeCount=0;
+
+	public void initialize() {
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter employee id:");
+		employeeid = sc.nextInt();
+		System.out.println("Enter employee name:");
+		name = sc.next();
+		System.out.println("Enter employee salary:");
+		salary = sc.nextFloat();
+	}
+	
+	public void displayEmployee() {
+		System.out.println("Employee ID: " + employeeid);
+		System.out.println("Name: " + name);
+		System.out.printf("Salary: %.1f",salary);
+		System.out.println("\n");
+	}
+	
+	public static void displayEmployeeCount() {
+		System.out.println("Total Employees:"+employeeCount);
+	}
+	
+	public static void main(String[] args) {
+		Employee employee1 = new Employee();
+		employeeCount++;
+		employee1.initialize();
+		Employee employee2 = new Employee();
+		employeeCount++;
+		employee2.initialize();
+		Employee employee3 = new Employee();
+		employeeCount++;
+		employee3.initialize();
+		
+		employee1.displayEmployee();
+		employee2.displayEmployee();
+		employee3.displayEmployee();
+		
+		displayEmployeeCount();
+	}
+
+}
